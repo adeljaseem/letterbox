@@ -1,0 +1,1197 @@
+/* ============================================================
+   Period-drama skin: golden hour, old stone, parchment, ink,
+   wax, candlelight, rain on glass and a little film grain.
+   Loaded last; it overrides the base scrapbook styles.
+   ============================================================ */
+:root {
+  --foxing:
+    radial-gradient(circle at 12% 18%, #8a6d3e1f 0 18px, transparent 40px),
+    radial-gradient(circle at 86% 72%, #8a6d3e1a 0 26px, transparent 60px),
+    radial-gradient(circle at 70% 12%, #6a454d12 0 10px, transparent 28px),
+    radial-gradient(circle at 28% 88%, #8a6d3e14 0 14px, transparent 36px);
+  --stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='210'%3E%3Cg stroke='%23857a63' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M0 0h150l4 68H0Z' fill='%23aa9f86'/%3E%3Cpath d='M150 0h130l-2 70-124-2Z' fill='%239f957c'/%3E%3Cpath d='M280 0h140v66l-142 4Z' fill='%23ada389'/%3E%3Cpath d='M0 68h70l2 72H0Z' fill='%23a1977e'/%3E%3Cpath d='M70 68h84l124 2 2 70-208 0Z' fill='%23a99e85'/%3E%3Cpath d='M278 70l142-4v76H280Z' fill='%239c927a'/%3E%3Cpath d='M0 140h120v70H0Z' fill='%23a69c83'/%3E%3Cpath d='M120 140h160v70H120Z' fill='%239d9379'/%3E%3Cpath d='M280 142h140v68H280Z' fill='%23a89e84'/%3E%3C/g%3E%3C/svg%3E");
+  --damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg fill='%23c9b48e' fill-opacity='.13'%3E%3Cpath d='M45 8c10 14 22 18 22 34S55 64 45 76C35 64 23 58 23 42S35 22 45 8Z'/%3E%3Cpath d='M45 80c6 8 14 10 14 20s-8 14-14 20c-6-6-14-10-14-20s8-12 14-20Z'/%3E%3Ccircle cx='0' cy='60' r='6'/%3E%3Ccircle cx='90' cy='60' r='6'/%3E%3Cpath d='M0 0c6 6 12 8 12 16S6 26 0 30M90 0c-6 6-12 8-12 16s6 10 12 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@layer base {
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3,
+  .serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-wine);
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: #d9a6a680;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-candle);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* ---------- Paper ---------- */
+  .paper,
+  .parchment {
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+    box-shadow:
+      inset 0 0 50px #8a6d3e2e,
+      inset 0 0 0 1px #8a6d3e22,
+      0 18px 34px -18px #1f15178c;
+    color: var(--color-ink);
+  }
+  .paper.kraft,
+  .sheet-card.is-scrapbook {
+    background-color: #e6d6b8;
+  }
+  .parchment {
+    position: relative;
+  }
+  .lined {
+    background-image:
+      linear-gradient(90deg, transparent 2.6rem, #b77b8355 2.6rem, #b77b8355 calc(2.6rem + 1px), transparent calc(2.6rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), #6a454d1c calc(2rem - 1px) 2rem),
+      var(--foxing),
+      var(--grain);
+    background-color: #f5ebd8;
+  }
+  .tape,
+  .tape.t-mustard,
+  .tape.t-blue,
+  .tape.t-sage {
+    --tape: #e9dcc2d9;
+    background-image: none;
+    box-shadow: 0 1px 2px #0000002e;
+  }
+  .stamp {
+    filter: sepia(0.35) saturate(0.8) drop-shadow(0 2px 2px #1f151750);
+  }
+  .note {
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    color: #4b5568;
+  }
+  .note.rose,
+  .note.wine {
+    color: var(--color-wine);
+  }
+
+  /* ---------- Buttons ---------- */
+  .sticker-btn,
+  .btn-stamp {
+    --bg: #5a3a3e;
+    --fg: #f3e8d3;
+    border: 0;
+    outline: 0;
+    border-radius: 3px;
+    rotate: 0deg;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg);
+    background-image: var(--grain);
+    color: var(--fg);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow:
+      inset 0 0 0 3px var(--bg),
+      inset 0 0 0 4px #b8975e,
+      0 10px 18px -10px #1f1517aa;
+    transition:
+      translate 200ms ease,
+      box-shadow 300ms ease,
+      filter 300ms;
+  }
+  .sticker-btn::after {
+    display: none;
+  }
+  .sticker-btn:hover,
+  .btn-stamp:hover {
+    rotate: 0deg;
+    translate: 0 -2px;
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 0 0 3px var(--bg),
+      inset 0 0 0 4px #d9bd84,
+      0 0 24px #e9c98a66,
+      0 14px 20px -12px #1f1517aa;
+  }
+  .btn-stamp:focus-visible,
+  .sticker-btn:focus-visible {
+    outline: 2px solid var(--color-candle);
+    outline-offset: 4px;
+  }
+  .sb-big {
+    padding: 0.95rem 1.8rem;
+    font-size: 1.15rem;
+  }
+  .sb-small,
+  .btn-stamp.small {
+    padding: 0.4rem 0.95rem;
+    font-size: 0.9rem;
+    min-height: 2.4rem;
+  }
+  .sb-cream,
+  .btn-stamp.light {
+    --bg: #efe3cc;
+    --fg: #5a3a3e;
+  }
+  .sb-sage {
+    --bg: #5f6b52;
+    --fg: #f3e8d3;
+  }
+  .sb-blue,
+  .btn-stamp.blue {
+    --bg: #3d4a5a;
+    --fg: #f3e8d3;
+  }
+  .sb-mustard {
+    --bg: #b8975e;
+    --fg: #2f2426;
+  }
+  .btn-stamp.rose {
+    --bg: #8a4652;
+  }
+  .chip {
+    border: 1px solid #5a3a3e88;
+    border-radius: 2px;
+    background: #f5ebd8;
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.05rem;
+  }
+  .chip:hover {
+    background: #efe0c4;
+    rotate: 0deg;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-current='page'] {
+    background: #5a3a3e;
+    color: #f3e8d3;
+  }
+  .field-box {
+    background: #fbf5ea;
+    border: 1px solid #8a6d3e66;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+  }
+  .field-box:focus {
+    border-color: #5a3a3e;
+    box-shadow: 0 0 0 3px #e9c98a66;
+  }
+  .check input {
+    border-radius: 2px;
+    border-width: 1.5px;
+  }
+
+  /* ---------- The garden wall at golden hour ---------- */
+  .wall-bg {
+    background-color: #a39882;
+    background-image:
+      radial-gradient(ellipse 85% 75% at 18% -5%, #f8d698e6, transparent 62%),
+      linear-gradient(#c9a46a2e, #c9a46a2e),
+      radial-gradient(ellipse 60% 50% at 85% 10%, #e9b98a55, transparent 70%),
+      radial-gradient(ellipse 30% 30% at 12% 70%, #5f6b5280, transparent 70%),
+      radial-gradient(ellipse 22% 26% at 88% 82%, #5f6b5299, transparent 70%),
+      var(--grain),
+      var(--stone);
+    background-size:
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      160px 160px,
+      520px 260px;
+  }
+  .wall-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 70% at 45% 42%, transparent 40%, #2e2326b3 100%);
+  }
+  .light-beams {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: repeating-linear-gradient(118deg, transparent 0 90px, #ffe7b21f 90px 190px, transparent 190px 260px);
+    -webkit-mask: radial-gradient(ellipse 70% 60% at 20% 10%, #000, transparent 75%);
+    mask: radial-gradient(ellipse 70% 60% at 20% 10%, #000, transparent 75%);
+    mix-blend-mode: screen;
+    animation: beams 12s ease-in-out infinite alternate;
+  }
+  .film {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 180px 180px;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    animation: grain 0.9s steps(4) infinite;
+  }
+  .wall-ground {
+    height: 12dvh;
+    background:
+      radial-gradient(ellipse 120% 100% at 50% 120%, #2e2326aa, transparent 70%),
+      var(--grain),
+      radial-gradient(circle, #5d554a 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+      radial-gradient(circle, #a59a86 1px, transparent 1.4px) 4px 4px / 11px 11px,
+      linear-gradient(#8a8070, #6d6355);
+    box-shadow: 0 -5px 0 #6a6455, 0 -14px 24px #1f151755;
+  }
+  .w-tile {
+    width: 17%;
+    left: 4%;
+    top: 5%;
+    rotate: -2deg;
+    filter: drop-shadow(0 4px 4px #1f151770);
+  }
+  .w-sign {
+    left: 0;
+    top: 35%;
+    padding: 0.6rem 0.9rem 0.55rem;
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+    border: 1px solid #8a6d3e55;
+    color: #2f2426;
+    font-family: var(--font-type);
+    font-weight: 400;
+    font-size: clamp(0.95rem, 2.4dvh, 1.3rem);
+    rotate: -5deg;
+    box-shadow: 0 10px 16px -8px #1f1517a0;
+  }
+  .w-sign-string {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: 3.2rem;
+    background: #3d2f2a;
+    transform-origin: bottom;
+  }
+  .w-sign::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 4px);
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8a7a68;
+    box-shadow: inset 0 0 0 2px #f3e8d3;
+  }
+  .wall-stage {
+    z-index: 1;
+  }
+  .edge-vine {
+    position: absolute;
+    top: -2%;
+    width: min(34vw, 420px);
+    pointer-events: none;
+    filter: brightness(0.85);
+  }
+  .edge-vine-l {
+    left: -4%;
+    transform: scaleX(-1);
+  }
+  .edge-vine-r {
+    right: -6%;
+    top: 30%;
+    width: min(26vw, 320px);
+    transform: rotate(10deg);
+  }
+  @media (max-width: 900px) {
+    .edge-vine {
+      display: none;
+    }
+  }
+  .w-lantern {
+    left: -6%;
+    bottom: -6%;
+    width: 26%;
+    z-index: 3;
+  }
+  .lantern-glow {
+    animation: glow 3s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .flame {
+    animation: flicker 1.3s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .gc-bundle {
+    position: absolute;
+    right: 0;
+    bottom: -8%;
+    width: 30%;
+    filter: drop-shadow(0 6px 6px #1f151760);
+  }
+  .gc-1 {
+    left: 26%;
+    right: auto;
+    bottom: -8%;
+    width: 13%;
+    rotate: 18deg;
+  }
+  .petal {
+    position: absolute;
+    width: 12px;
+    height: 8px;
+    border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+    opacity: 0.9;
+  }
+  .mote {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffeac0;
+    box-shadow: 0 0 8px 2px #ffe2a666;
+    animation: mote 9s ease-in-out infinite;
+  }
+  .drift-petal {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 8px;
+    border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+    background: #c98a93;
+    opacity: 0.85;
+    animation: petal-fall 15s linear infinite;
+  }
+  .wall-hint {
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+    border: 1px solid #8a6d3e55;
+    font-family: var(--font-hand);
+    font-style: italic;
+    color: var(--color-wine);
+    font-size: clamp(1.25rem, 3dvh, 1.7rem);
+    rotate: -1deg;
+  }
+  .wall-hint .hand {
+    font-weight: 400;
+  }
+  .vmb-body {
+    filter: drop-shadow(0 18px 18px #1f151780);
+  }
+  .vmb-door-back {
+    background: #29332f;
+    box-shadow: inset 0 0 0 5px #3d4a44;
+  }
+  .vmb-badge {
+    background: radial-gradient(circle at 35% 30%, #b0606b, #7a3a44 65%, #5a2a32);
+    border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    box-shadow:
+      inset 0 0 0 3px #6a2f38,
+      0 4px 8px #1f151780;
+  }
+  .vmb-badge::after {
+    border-color: #e9c98a;
+  }
+  .w-mailbox:not(:disabled):hover .vmb-body {
+    filter: drop-shadow(0 0 26px #ffe2a680) drop-shadow(0 18px 18px #1f151780);
+  }
+  .overlay {
+    background: #1f1517a6;
+  }
+  .overlay-letter {
+    background: #1f1517bf;
+  }
+
+  /* ---------- The envelope ---------- */
+  .mystery {
+    --env: #e6d6b8;
+  }
+  .me-back {
+    background: #c7b38f;
+  }
+  .me-front,
+  .me-flap {
+    background-image: var(--foxing), var(--grain);
+  }
+  .me-flap {
+    background-color: #efe2c9;
+  }
+  .me-label {
+    font-family: var(--font-script);
+    font-weight: 400;
+    color: #2f2426;
+    font-size: clamp(1.9rem, 6.5vw, 3rem);
+  }
+  .me-sticker {
+    width: 10%;
+    left: 6%;
+    bottom: 5%;
+    rotate: -30deg;
+  }
+  .me-postmark {
+    position: absolute;
+    right: 8%;
+    bottom: 36%;
+    padding: 0.2rem 0.5rem;
+    border: 1.5px solid #5a3a3e66;
+    border-radius: 999px;
+    color: #5a3a3e88;
+    font-family: var(--font-type);
+    font-size: clamp(0.6rem, 1.8vw, 0.8rem);
+    rotate: -10deg;
+  }
+  .me-seal {
+    color: #e9c1c6;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 4.6vw, 2.2rem);
+    background: radial-gradient(circle at 35% 30%, #a65763, #6e2f3a 60%, #4f1f28);
+    box-shadow:
+      inset 0 0 0 5px #5f2731,
+      inset 0 0 0 7px #a6576355,
+      0 5px 8px #1f151780;
+  }
+  .open-me {
+    background: #f3e8d3;
+    border: 1px solid #8a6d3e55;
+    font-family: var(--font-hand);
+    font-style: italic;
+    color: var(--color-wine);
+    font-size: 1.4rem;
+  }
+
+  /* ---------- The letter ---------- */
+  .intro-letter {
+    background-image:
+      linear-gradient(transparent calc(33% - 1px), #6a454d1c 33%, transparent calc(33% + 2px)),
+      linear-gradient(transparent calc(66% - 1px), #6a454d17 66%, transparent calc(66% + 2px)),
+      var(--foxing),
+      var(--grain);
+    rotate: -0.4deg;
+    padding-top: 4.2rem;
+  }
+  .intro-letter::after {
+    display: none;
+  }
+  .il-hey {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(3rem, 10vw, 4.6rem);
+    rotate: -2deg;
+    margin-bottom: 1.2rem;
+  }
+  .il-body {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.3rem, 4vw, 1.55rem);
+    line-height: 1.55;
+    color: #2f2426;
+  }
+  .il-body p {
+    margin-bottom: 1.1rem;
+  }
+  .il-note {
+    display: block;
+    margin: 0.2rem 0 0 2.5rem;
+    font-family: var(--font-hand);
+    font-size: 0.78em;
+    color: #4b5568;
+    rotate: -1.5deg;
+  }
+  .il-so {
+    font-size: 1.1em;
+  }
+  .il-big {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.9em;
+    color: var(--color-wine);
+    margin-top: 1.6rem;
+  }
+  .il-sign {
+    text-align: right;
+    font-style: italic;
+    margin-top: 1.6rem;
+  }
+  .il-sign span {
+    display: block;
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.6em;
+    color: var(--color-wine);
+  }
+  .il-ps {
+    font-family: var(--font-hand);
+    color: #4b5568;
+    font-size: 0.9em;
+    margin-top: 1rem;
+  }
+  .il-stamp {
+    top: 1.1rem;
+    right: 1.4rem;
+    width: 66px;
+  }
+  .il-postmark {
+    position: absolute;
+    right: 4.6rem;
+    top: 1.6rem;
+    display: grid;
+    place-items: center;
+    width: 86px;
+    height: 86px;
+    border: 2px solid #5a3a3e55;
+    border-radius: 50%;
+    color: #5a3a3e77;
+    font-family: var(--font-type);
+    font-size: 0.68rem;
+    line-height: 1.1;
+    text-align: center;
+    rotate: -14deg;
+    padding-top: 1.4rem;
+  }
+  .il-postmark span:last-child {
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-size: 0.85rem;
+    margin-top: -1.2rem;
+  }
+  .il-flower {
+    right: 4%;
+    bottom: 4%;
+    width: 64px;
+    opacity: 0.8;
+    filter: sepia(0.4);
+  }
+  .il-blot {
+    position: absolute;
+    left: 8%;
+    bottom: 8%;
+    width: 46px;
+    height: 34px;
+    background: radial-gradient(circle at 40% 40%, #2f2426cc 0 40%, transparent 42%), radial-gradient(circle at 75% 70%, #2f2426aa 0 14%, transparent 16%),
+      radial-gradient(circle at 20% 80%, #2f242699 0 9%, transparent 11%);
+    opacity: 0.35;
+  }
+  .il-accepted {
+    border: 3px solid #8a3c48;
+    border-radius: 4px;
+    color: #8a3c48;
+    font-family: var(--font-serif);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+  }
+  .il-accepted small {
+    font-family: var(--font-type);
+  }
+  .invite-card {
+    rotate: 0.4deg;
+  }
+  .welcome-note {
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+  }
+  .welcome-note .hand {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 2.2rem;
+  }
+
+  /* ---------- Petal confetti ---------- */
+  .cf-petal {
+    width: calc(var(--s) * 13px);
+    height: calc(var(--s) * 9px);
+    border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+    background: var(--c);
+    box-shadow: inset -2px -1px 0 #6a454d33;
+  }
+  .cf-gold {
+    width: calc(var(--s) * 5px);
+    height: calc(var(--s) * 5px);
+    border-radius: 50%;
+    background: #f0d398;
+    box-shadow: 0 0 8px #ffe2a6;
+  }
+  .cf {
+    animation-duration: 3.4s;
+  }
+
+  /* ---------- The candlelit study ---------- */
+  .office-wall {
+    inset: 0 0 34% 0;
+    background-color: #59604d;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 50% 105%, #f3c98059, transparent 70%),
+      radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, #1f1517a6 100%),
+      var(--damask),
+      var(--grain);
+    background-size:
+      auto,
+      auto,
+      90px 120px,
+      160px 160px;
+  }
+  .office-wall::after {
+    background: linear-gradient(transparent calc(100% - 26px), #3a2a24 calc(100% - 26px), #4e372e calc(100% - 8px), #2f211c);
+    background-size: auto;
+  }
+  .office-desk {
+    height: 34%;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, #f3c98040, transparent 70%),
+      radial-gradient(ellipse 90% 90% at 50% 30%, transparent 50%, #1f1517b3 100%),
+      repeating-linear-gradient(177deg, transparent 0 18px, #00000018 18px 20px, transparent 20px 44px),
+      var(--grain),
+      linear-gradient(#5a372f, #3e2621);
+    box-shadow:
+      0 -8px 0 #6d4639,
+      0 -10px 0 #b8975e44,
+      0 -18px 26px #1f151766;
+  }
+  .po-sign {
+    top: 6%;
+    padding: 0.7rem 2.2rem 0.6rem;
+    background: linear-gradient(160deg, #e0c48a, #b8975e 45%, #8f7140);
+    color: #33261a;
+    font-family: var(--font-serif);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 4.4dvh, 2.6rem);
+    border-radius: 4px;
+    rotate: 0deg;
+    box-shadow:
+      inset 0 0 0 2px #7c5f34,
+      inset 0 0 0 5px #e9d29e55,
+      0 12px 20px -10px #1f1517cc;
+    text-shadow: 0 1px 0 #f3dfae;
+  }
+  .po-sign::before,
+  .po-sign::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f3dfae, #7c5f34);
+  }
+  .po-sign::before {
+    left: 10px;
+  }
+  .po-sign::after {
+    right: 10px;
+  }
+  .po-sign-small {
+    font-family: var(--font-script);
+    text-transform: none;
+    color: #4a3720;
+    font-size: 0.62em;
+    letter-spacing: 0;
+    margin-bottom: -0.1em;
+  }
+  .po-sign-est {
+    display: block;
+    font-family: var(--font-type);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.32em;
+    color: #4a3720;
+    margin-top: 0.2rem;
+  }
+  .po-hours {
+    top: 25%;
+    color: #e9dcc2cc;
+    font-size: clamp(0.9rem, 2.2dvh, 1.1rem);
+  }
+  .po-window {
+    left: 33%;
+    top: 30%;
+    width: 11%;
+    filter: drop-shadow(0 10px 14px #1f1517a0);
+  }
+  .rain path {
+    animation: rain 0.9s linear infinite;
+  }
+  .rain path:nth-child(3n) {
+    animation-delay: -0.3s;
+  }
+  .rain path:nth-child(3n + 1) {
+    animation-delay: -0.6s;
+  }
+  .po-rules {
+    left: 9%;
+    top: 30%;
+    width: 17%;
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+    font-family: var(--font-type);
+    font-size: clamp(0.8rem, 1.8dvh, 1rem);
+    line-height: 1.35;
+    rotate: -1.5deg;
+    outline: 6px solid #8f7140;
+    outline-offset: 0;
+    box-shadow:
+      0 0 0 8px #b8975e,
+      0 14px 24px -10px #1f1517cc;
+  }
+  .po-rules .tape {
+    display: none;
+  }
+  .po-rules-title {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.8em;
+  }
+  .po-mail {
+    right: 9%;
+    top: 22%;
+  }
+  .po-tag {
+    background: #efe3cc;
+    background-image: var(--grain);
+    color: #2f2426;
+    font-family: var(--font-type);
+    font-weight: 400;
+    font-size: clamp(0.85rem, 2dvh, 1.05rem);
+    filter: drop-shadow(0 4px 4px #1f151780);
+  }
+  .po-obj:hover > svg,
+  .po-obj:hover .vmb-body {
+    filter: drop-shadow(0 0 22px #ffe2a699) drop-shadow(0 12px 14px #1f151766);
+  }
+  .po-obj:focus-visible {
+    outline: 2px solid var(--color-candle);
+  }
+  .po-mug {
+    left: 27.5%;
+    bottom: 24%;
+    width: 5%;
+  }
+  .office-exit {
+    background: #efe3ccdd;
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1rem;
+  }
+  .office .film {
+    position: fixed;
+  }
+
+  /* ---------- Sheets ---------- */
+  .sheet-layer {
+    background: #1f1517b3;
+  }
+  .sheet-card {
+    background-color: #f3e8d3;
+    background-image: var(--foxing), var(--grain);
+  }
+  .sheet-close {
+    border: 1px solid #5a3a3e88;
+    border-radius: 2px;
+    background: #f5ebd8;
+    font-family: var(--font-hand);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1rem;
+  }
+  .sheet-title {
+    font-family: var(--font-serif);
+  }
+  .sheet-dear {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 2.1rem;
+    color: var(--color-wine);
+  }
+  .sheet-body {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+  }
+  .prompt-card {
+    border: 1px dashed #8a6d3e88;
+    background: #fbf5ea;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+  }
+  .sent-stamp {
+    border: 3px solid #8a3c48;
+    border-radius: 4px;
+    color: #8a3c48;
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  .ow-card {
+    filter: sepia(0.3) saturate(0.75);
+    border-radius: 2px;
+  }
+  .ow-label {
+    font-family: var(--font-hand);
+    font-style: italic;
+    color: #2f2426;
+  }
+  .mail-env {
+    background-color: #efe3cc;
+    background-image: var(--foxing), var(--grain);
+    border-radius: 2px;
+  }
+  .mail-env.has-reply {
+    background-color: #ecd6cf;
+  }
+  .key-form,
+  .fine-print {
+    background: #e9dcc2;
+    border-radius: 2px;
+  }
+  .reply-letter {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-size: 1.25rem;
+  }
+
+  /* Admin pieces */
+  .inbox-row.is-unread {
+    background-color: #fbf5ea;
+    border-left-color: #8a3c48;
+  }
+  .badge {
+    font-family: var(--font-type);
+    font-weight: 400;
+  }
+
+  @media (max-aspect-ratio: 5/6) {
+    .office-wall {
+      inset: 0 0 46% 0;
+    }
+    .office-desk {
+      height: 46%;
+    }
+    .po-mail {
+      top: 32%;
+    }
+    .po-about {
+      top: 34%;
+    }
+    .po-hours {
+      top: 22%;
+    }
+    .po-window {
+      display: none;
+    }
+    .po-mug {
+      left: 6%;
+      bottom: 4%;
+      width: 12%;
+    }
+  }
+  @media (max-width: 600px) {
+    .w-sign {
+      top: 40%;
+      left: -2%;
+    }
+    .w-lantern {
+      width: 26%;
+    }
+    .il-postmark {
+      display: none;
+    }
+  }
+}
+
+@keyframes beams {
+  from {
+    opacity: 0.6;
+    transform: translateX(-2%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(2%);
+  }
+}
+@keyframes grain {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: -40px 20px;
+  }
+  50% {
+    background-position: 30px -30px;
+  }
+  75% {
+    background-position: -20px -50px;
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.94, 1.06) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.04, 0.96) rotate(-1deg);
+  }
+}
+@keyframes mote {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.2;
+  }
+  50% {
+    translate: 18px -26px;
+    opacity: 0.9;
+  }
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate(0, -5vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(18vw, 105vh) rotate(540deg);
+    opacity: 0.2;
+  }
+}
+@keyframes rain {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .drift-petal,
+  .light-beams {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .polaroid {
+    background: #f5ebd8;
+  }
+  .polaroid .photo {
+    filter: sepia(0.55) saturate(0.7) contrast(0.92) brightness(0.97);
+  }
+  .polaroid figcaption {
+    font-family: var(--font-hand);
+    font-style: italic;
+  }
+  @media (max-aspect-ratio: 5/6) {
+    .po-about .po-tag {
+      left: 0;
+      translate: 0 0;
+    }
+    .po-mail .po-tag {
+      left: auto;
+      right: 0;
+      translate: 0 0;
+    }
+  }
+}
+
+/* ---------- A more photographic old wall (relief lighting + carved joints) ---------- */
+:root {
+  --relief: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='6' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='5' lighting-color='%23f2e6cf' result='l'%3E%3CfeDistantLight azimuth='235' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='3' stitchTiles='stitch' result='g'/%3E%3CfeColorMatrix in='g' type='matrix' values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 -.14' result='gg'/%3E%3CfeComposite in='gg' in2='l' operator='over'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .27 0 0 0 -1.6 1.15'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)'/%3E%3C/svg%3E");
+  --gravel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='4' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='4' lighting-color='%23d8ccb4'%3E%3CfeDistantLight azimuth='230' elevation='45'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  --joints: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='330'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3Cg fill='none' stroke-linecap='round' filter='url(%23b)'%3E%3Cg stroke='%233a3026' stroke-opacity='.38' stroke-width='3.2'%3E%3Cpath d='M0 82c80 3 160-2 240 1s170-3 250 0 110 2 150-1'/%3E%3Cpath d='M0 166c90-2 170 3 260 0s180 2 260-1 90 1 120 0'/%3E%3Cpath d='M0 250c70 2 150-2 230 1s190-2 270 1 100-1 140 0'/%3E%3Cpath d='M0 330h640'/%3E%3Cpath d='M210 0c2 28-1 56 1 82M470 0c-1 30 2 56 0 83M100 84c1 28-2 55 0 82M350 83c2 28 0 56 1 83M590 83c-2 28 1 55 0 82M200 167c1 28-1 56 1 83M450 166c-1 30 2 56 0 84M80 251c2 28-1 55 0 79M320 251c-1 28 2 54 0 79M560 252c1 26-1 52 0 78'/%3E%3C/g%3E%3Cg stroke='%23f6ead2' stroke-opacity='.22' stroke-width='1.6' transform='translate(0 2.5)'%3E%3Cpath d='M0 82c80 3 160-2 240 1s170-3 250 0 110 2 150-1'/%3E%3Cpath d='M0 166c90-2 170 3 260 0s180 2 260-1 90 1 120 0'/%3E%3Cpath d='M0 250c70 2 150-2 230 1s190-2 270 1 100-1 140 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+@layer components {
+  .wall-bg {
+    background-color: #b3a383;
+    background-image:
+      radial-gradient(ellipse 85% 75% at 16% -6%, #ffdc9ccc, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 88% 8%, #e9b98a44, transparent 70%),
+      radial-gradient(ellipse 34% 28% at 8% 78%, #55603f99, transparent 72%),
+      radial-gradient(ellipse 26% 30% at 92% 86%, #55603faa, transparent 72%),
+      radial-gradient(ellipse 18% 60% at 70% 40%, #5a4a3433, transparent 70%),
+      radial-gradient(ellipse 12% 50% at 30% 30%, #5a4a3326, transparent 70%),
+      linear-gradient(180deg, transparent 55%, #3b30264d),
+      var(--mottle),
+      var(--joints),
+      var(--relief);
+    background-size:
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      auto,
+      900px 900px,
+      640px 330px,
+      420px 420px;
+    background-blend-mode: normal, normal, multiply, multiply, multiply, multiply, multiply, multiply, multiply, multiply;
+  }
+  .light-beams {
+    opacity: 0.8;
+  }
+
+  /* house number moves beside the letterbox; the carriage lamp takes the left */
+  .w-tile {
+    left: auto;
+    right: 4%;
+    top: 56%;
+    width: 16%;
+  }
+  .w-lamp {
+    left: -2%;
+    top: 4%;
+    width: 30%;
+    z-index: 3;
+    filter: drop-shadow(6px 14px 10px #1f15177a);
+  }
+  .w-sign {
+    top: 44%;
+  }
+  .w-lilies {
+    bottom: -9%;
+    width: 30%;
+    z-index: 3;
+  }
+  .w-lilies-l {
+    left: -6%;
+  }
+  .w-lilies-r {
+    right: 18%;
+    width: 26%;
+  }
+  .gc-bundle {
+    right: -4%;
+  }
+  .edge-lilies {
+    position: absolute;
+    bottom: 8dvh;
+    width: min(20vw, 260px);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .edge-lilies-l {
+    left: 4vw;
+  }
+  .edge-lilies-r {
+    right: 5vw;
+  }
+  @media (max-width: 900px) {
+    .edge-lilies {
+      display: none;
+    }
+  }
+  .lily-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: lily 5s ease-in-out infinite;
+  }
+  .petal,
+  .drift-petal {
+    background: #a3283a !important;
+    width: 14px;
+    height: 4px;
+    border-radius: 60% 40% 70% 30% / 50%;
+  }
+  .wall-vine,
+  .edge-vine {
+    filter: saturate(0.75) brightness(0.9) drop-shadow(2px 4px 3px #1f151755);
+  }
+  .house-rules-line {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #5a3a3ecc;
+  }
+  @media (max-width: 600px) {
+    .w-lamp {
+      width: 32%;
+      top: 2%;
+      left: -6%;
+    }
+    .w-sign {
+      top: 46%;
+    }
+    .w-tile {
+      top: 60%;
+      width: 18%;
+    }
+  }
+}
+@keyframes lily {
+  0%,
+  100% {
+    rotate: -1.5deg;
+  }
+  50% {
+    rotate: 2deg;
+  }
+}
+
+@layer components {
+  .wall-ground {
+    background:
+      radial-gradient(ellipse 120% 100% at 50% 130%, #1f1517cc, transparent 70%),
+      linear-gradient(#6a604f66, #2e262099),
+      var(--gravel);
+    background-color: #8b7f6c;
+    background-size: auto, auto, 300px 300px;
+    background-blend-mode: normal, multiply, multiply;
+    box-shadow: 0 -4px 0 #5b5243, 0 -16px 26px #1f151766;
+  }
+}
+@layer components {
+  /* Decorations never block the letterbox */
+  .w-lamp,
+  .w-lilies,
+  .w-tile,
+  .w-sign,
+  .w-vine,
+  .edge-vine,
+  .edge-lilies,
+  .ground-clutter,
+  .floaties {
+    pointer-events: none;
+  }
+}

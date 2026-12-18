@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"./nx/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:"./nx/static/chunks/3a946jnpu1jx1.js"
+5:I[8821,["$2","$4"],"default"]
+6:I[37457,["$2"],"default"]
+7:"./nx/static/chunks/2-ue40fbvxqhl.js"
+8:I[22016,["$2","$7"],""]
+a:"./nx/static/chunks/1g1fu8qjak9hc.js"
+b:I[47704,["$2","$a"],"Experience"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["./nx/static/chunks/3jdymgowf2fay.css","style"]
+:HL["./nx/static/chunks/0pcm0migk1hhe.css","style"]
+:HL["./nx/static/media/CormorantGaramond-s.p.2opxflmlqipwp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["./nx/static/media/CormorantGaramond_Italic-s.p.0339zh6oncrro.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["./nx/static/media/IMFellEnglish-s.p.127jwvm1avo1b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["./nx/static/media/IMFellEnglish_Italic-s.p.114w9r_2ipi06.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["./nx/static/media/PinyonScript-s.p.3zk4lhyek817r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["./nx/static/media/SpecialElite-s.p.284z_3mwk4t1u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lb",null,{}],[["$","script","script-0",{"src":"./nx/static/chunks/1g1fu8qjak9hc.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"./nx/static/chunks/3jdymgowf2fay.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"./nx/static/chunks/0pcm0migk1hhe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"./nx/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"jk1rqq_variable _44Xx6a_variable uP8zZG_variable IVV2Ka_variable","children":["$","body",null,{"className":"min-h-dvh overflow-x-clip","children":["$","main",null,{"id":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$5","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"./nx/static/chunks/3a946jnpu1jx1.js","async":true,"nonce":"$undefined"}]],"template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-5 py-10 text-center","children":[["$","div",null,{"className":"mx-auto w-64 -rotate-6","children":["$","div",null,{"className":"envelope ","style":{"--env":"#A6A18A"},"children":[["$","div",null,{"className":"env-back"}],["$","div",null,{"className":"env-letter","children":"return to sender?"}],["$","div",null,{"className":"env-front"}],["$","div",null,{"className":"env-flap"}],["$","span",null,{"className":"env-received","aria-hidden":"true","children":"RECEIVED"}]]}]}],["$","h1",null,{"className":"mt-10 text-5xl italic","children":"Lost in the post."}],["$","p",null,{"className":"mt-4","children":"This page doesn’t exist, or the link has gone a little crumpled. If it was a reply link, check that you copied the whole thing."}],["$","$L8",null,{"href":"/","className":"btn-stamp small mt-8","children":"Back to the mailbox"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"./nx/static/chunks/3jdymgowf2fay.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"./nx/static/chunks/0pcm0migk1hhe.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"FUbBiFZeQFU54NPBI3zrk"}
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#2e2326"}]]
+16:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"You’ve got mail! · The Beautiful Chaos Letterbox"}],["$","meta","1",{"name":"description","content":"Someone has mail. A tiny letterbox on a sunny wall, waiting for a pen pal."}],["$","meta","2",{"property":"og:title","content":"Well, well, well… someone has mail!"}],["$","meta","3",{"property":"og:description","content":"A tiny letterbox on a sunny wall, waiting for a pen pal."}],["$","meta","4",{"property":"og:type","content":"website"}],["$","meta","5",{"name":"twitter:card","content":"summary"}],["$","meta","6",{"name":"twitter:title","content":"Well, well, well… someone has mail!"}],["$","meta","7",{"name":"twitter:description","content":"A tiny letterbox on a sunny wall, waiting for a pen pal."}],["$","link","8",{"rel":"icon","href":"/favicon.svg"}],["$","$L16","9",{}]]
